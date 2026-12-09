@@ -227,7 +227,7 @@
         </div>
         <div class="campo">
           <label>Ruta de la carpeta Datos dentro de OneDrive</label>
-          <input id="cfgRuta" placeholder="REGISTRO PACIENTES V2/Datos">
+          <input id="cfgRuta" placeholder="CLAUDE APPS/REGISTRO PACIENTES V2/Datos">
         </div>
       </div>
       <div style="margin-top:14px">
@@ -716,7 +716,7 @@ const uuid = () => {
 };
 
 // ---------- Configuración guardada en este dispositivo ----------
-const RUTA_DEFECTO = "REGISTRO PACIENTES V2/Datos";
+const RUTA_DEFECTO = "CLAUDE APPS/REGISTRO PACIENTES V2/Datos";
 const cfgLeer = (k, defecto) => localStorage.getItem("nube." + k) || defecto || "";
 const cfgGuardar = (k, v) => localStorage.setItem("nube." + k, v);
 
@@ -825,7 +825,7 @@ function urlGraphDe(rel) {   // rel es relativa a la carpeta Datos
 function urlGraph(nombre) { return urlGraphDe(nombre); }
 
 // Busca en "Compartido conmigo" una carpeta cuyo nombre coincida con el primer
-// tramo de la ruta configurada (p. ej. "REGISTRO PACIENTES V2").
+// tramo de la ruta configurada (p. ej. "CLAUDE APPS").
 async function buscarBaseCompartida(token) {
   try {
     const r = await fetch("https://graph.microsoft.com/v1.0/me/drive/sharedWithMe",
