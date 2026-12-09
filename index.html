@@ -745,6 +745,9 @@ async function iniciarSesion() {
     client_id: clientId, response_type: "code", redirect_uri: redirUri(),
     response_mode: "query", scope: PERMISOS, state: estado,
     code_challenge: desafio, code_challenge_method: "S256",
+    // Siempre mostrar el selector de cuenta, para no tomar por error otra
+    // sesión de Microsoft ya abierta en el navegador (p. ej. en el iPad).
+    prompt: "select_account",
   });
 }
 
